@@ -1,6 +1,25 @@
 # Fruit Box research and design
 
-Research date: 29 October 2026 (Singapore time). The TypeScript/Colyseus browser match is playable locally; physical iPhone/Android acceptance remains pending. The selected Docker host supports [dev/prod CI/CD](ci-cd.md), with deployment authorization and production cutover tracked separately.
+The TypeScript/Colyseus browser match is playable locally. Physical iPhone and Android acceptance remains pending. The selected Docker host supports [dev/prod CI/CD](ci-cd.md), with deployment authorization and production cutover tracked separately.
+
+- [Architecture audit](#architecture-audit)
+- [Research and project guides](#research-and-project-guides)
+- [Visual routes](#visual-routes)
+
+## Architecture audit
+
+The [13 December 2026 audit](research/architecture-audit-2026-12-13.html) covers [PR #39 at `d1c6609`](https://github.com/matthew-ngzc/fruit-box/tree/d1c6609a0060cb8bf4e906a92b214edd19981f73). It records six proposals for review. The [ADR register](adr/README.md) remains the source of accepted decisions.
+
+Open `docs/research/architecture-audit-2026-12-13.html` in a browser from a checkout to see the diagrams, screenshots and recordings offline. GitHub shows the HTML source. The recordings are also available separately.
+
+- [Solo deadline recording](assets/architecture-audit-2026-12-13/solo-deadline.webm) shows the clock stuck at 0:01 after Back, then Game over after Pause.
+- [Versus recording](assets/architecture-audit-2026-12-13/versus-delayed-replies.webm) shows a pending highlight disappearing early and a late reconnect replacing a new room.
+
+Both clips use controlled timing in Edge against a local server.
+
+## Research and project guides
+
+The original research dates from 29 October 2026 (Singapore time).
 
 1. [Repository and deployment](research/repository.md): inspected commit, game engine, generator, UI, running instructions, docs, tests, license, and limits of the public repo's relationship to the live site.
 2. [Origins and board generation](research/origins-and-generation.md): original 2007 release, 2019 HTML5 update, newer 2026 project dates, and exact generator comparison.
@@ -15,7 +34,6 @@ Research date: 29 October 2026 (Singapore time). The TypeScript/Colyseus browser
 11. [Documentation maintenance](doc-maintenance.md): owning pages, canonical diagrams, and navigation.
 12. [ADR media](assets/README.md): pictures and recordings in per-ADR folders beside `adr/`.
 13. [CI/CD](ci-cd.md): checks, dev branch selection, ARM64 delivery, deployment setup and rollback.
-
 14. [Private versus rooms](versus-rooms.md): setup, public state, real-client demo and implementation limits.
 15. [TypeScript/Colyseus ADR](adr/0003-typescript-colyseus.md): accepted stack and rules/room ownership.
 

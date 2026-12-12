@@ -1,0 +1,2212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fruit Box · Architecture audit · PR #39</title>
+    <link rel="stylesheet" href="../assets/architecture-audit-2026-12-13/report.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="meta">
+          <span class="brand">
+            <svg viewBox="0 0 36 38" aria-hidden="true">
+              <rect x="1" y="7" width="31" height="30" rx="8" fill="#103f36" />
+              <path d="M16 11Q13 0 28 1Q26 10 16 11" fill="#50a46e" stroke="#f4f4ee" stroke-width="2" />
+              <path d="M16 16C5 10 4 24 11 30Q13 32 16 30Q20 32 22 30C29 22 26 10 16 16" fill="#c6f9ac" />
+            </svg>
+            Fruit Box
+          </span>
+          <span>
+            13 Dec 2026 ·
+            <a target="_blank" rel="noopener" href="https://github.com/matthew-ngzc/fruit-box/pull/39">
+              PR #39
+            </a>
+            /
+            <a
+              target="_blank"
+              rel="noopener"
+              href="https://github.com/matthew-ngzc/fruit-box/commit/d1c6609a0060cb8bf4e906a92b214edd19981f73"
+            >
+              d1c6609
+            </a>
+          </span>
+        </div>
+        <div class="flexline">
+          <h1>Architecture audit</h1>
+          <div class="edition">
+            <strong>codex/dev-prod-cicd</strong>
+            6 proposals · Historical review
+          </div>
+        </div>
+        <nav aria-label="Report sections">
+          <a href="#c1">
+            <i>01</i>
+            Solo finish
+          </a>
+          <a href="#c2">
+            <i>02</i>
+            Room recovery
+          </a>
+          <a href="#c3">
+            <i>03</i>
+            Selection
+          </a>
+          <a href="#c4">
+            <i>04</i>
+            Dev branch
+          </a>
+          <a href="#c5">
+            <i>05</i>
+            Smoke checks
+          </a>
+          <a href="#c6">
+            <i>06</i>
+            Clear rules
+          </a>
+          <a href="#top">Top recommendation ↓</a>
+        </nav>
+        <section class="scope">
+          <div class="flexline">
+            <span class="kicker">Change history · 30 commits</span>
+            <span class="small">
+              <span style="color: #a3e7b7">■</span>
+              Earlier work &nbsp;
+              <span style="color: #ffe3a1">■</span>
+              PR #39 &nbsp; · &nbsp; One column per commit
+            </span>
+          </div>
+          <div class="heat">
+            <span>web/app.ts</span>
+            <b>8</b>
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="d5e8090 · 2026-10-29 · web/app.ts"
+                title="d5e8090 · 2026-10-29 · web/app.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/d5e809017da466b6a1c4d3c955d89e3b9ac2a45e"
+              ></a>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="b0b8341 · 2026-10-29 · web/app.ts"
+                title="b0b8341 · 2026-10-29 · web/app.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/b0b83415418266475e3fdec59185cc01ba0cc0c3"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="fbcdfc7 · 2026-10-29 · web/app.ts"
+                title="fbcdfc7 · 2026-10-29 · web/app.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/fbcdfc77db48e54870d173a300973a3ec254e6cc"
+              ></a>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="8a32b93 · 2026-10-29 · web/app.ts"
+                title="8a32b93 · 2026-10-29 · web/app.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/8a32b9399332955ddbd008044c9b0981c76822aa"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="cacb0e7 · 2026-10-30 · web/app.ts"
+                title="cacb0e7 · 2026-10-30 · web/app.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/cacb0e7347c9f1033b356cf4883c55b34c89cc4d"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="ba0fffc · 2026-10-30 · web/app.ts"
+                title="ba0fffc · 2026-10-30 · web/app.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/ba0fffc62a77fe0abe518f419a4c0640df46f6d6"
+              ></a>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="e24aa74 · 2026-11-12 · web/app.ts"
+                title="e24aa74 · 2026-11-12 · web/app.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/e24aa740365884700b2c1f2f47f679127322bd3e"
+              ></a>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="80c69af · 2026-11-12 · web/app.ts"
+                title="80c69af · 2026-11-12 · web/app.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/80c69af5b2a7b69cabaacbc135c2fbaa91f3bc91"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>src/game-room.ts *</span>
+            <b>7</b>
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="61880c3 · 2026-10-29 · src/versus-room.ts"
+                title="61880c3 · 2026-10-29 · src/versus-room.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/61880c3f28ecee788a9071647ebc784ccb478ec4"
+              ></a>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="f250ae3 · 2026-10-29 · src/versus-room.ts"
+                title="f250ae3 · 2026-10-29 · src/versus-room.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/f250ae33ebcf7503e0793c07f837493ca8b9c441"
+              ></a>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="d5e8090 · 2026-10-29 · src/versus-room.ts"
+                title="d5e8090 · 2026-10-29 · src/versus-room.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/d5e809017da466b6a1c4d3c955d89e3b9ac2a45e"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="8a32b93 · 2026-10-29 · src/game-room.ts"
+                title="8a32b93 · 2026-10-29 · src/game-room.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/8a32b9399332955ddbd008044c9b0981c76822aa"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="cacb0e7 · 2026-10-30 · src/game-room.ts"
+                title="cacb0e7 · 2026-10-30 · src/game-room.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/cacb0e7347c9f1033b356cf4883c55b34c89cc4d"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="ba0fffc · 2026-10-30 · src/game-room.ts"
+                title="ba0fffc · 2026-10-30 · src/game-room.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/ba0fffc62a77fe0abe518f419a4c0640df46f6d6"
+              ></a>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="d984694 · 2026-10-30 · src/game-room.ts"
+                title="d984694 · 2026-10-30 · src/game-room.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/d984694630420bfcf2c1fc668bf029476dce6e54"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>tests/game/rooms.test.ts</span>
+            <b>6</b>
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="61880c3 · 2026-10-29 · tests/game/rooms.test.ts"
+                title="61880c3 · 2026-10-29 · tests/game/rooms.test.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/61880c3f28ecee788a9071647ebc784ccb478ec4"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="d5e8090 · 2026-10-29 · tests/game/rooms.test.ts"
+                title="d5e8090 · 2026-10-29 · tests/game/rooms.test.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/d5e809017da466b6a1c4d3c955d89e3b9ac2a45e"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="8a32b93 · 2026-10-29 · tests/game/rooms.test.ts"
+                title="8a32b93 · 2026-10-29 · tests/game/rooms.test.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/8a32b9399332955ddbd008044c9b0981c76822aa"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="cacb0e7 · 2026-10-30 · tests/game/rooms.test.ts"
+                title="cacb0e7 · 2026-10-30 · tests/game/rooms.test.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/cacb0e7347c9f1033b356cf4883c55b34c89cc4d"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="ba0fffc · 2026-10-30 · tests/game/rooms.test.ts"
+                title="ba0fffc · 2026-10-30 · tests/game/rooms.test.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/ba0fffc62a77fe0abe518f419a4c0640df46f6d6"
+              ></a>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="d984694 · 2026-10-30 · tests/game/rooms.test.ts"
+                title="d984694 · 2026-10-30 · tests/game/rooms.test.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/d984694630420bfcf2c1fc668bf029476dce6e54"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>src/state.ts</span>
+            <b>5</b>
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="61880c3 · 2026-10-29 · src/state.ts"
+                title="61880c3 · 2026-10-29 · src/state.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/61880c3f28ecee788a9071647ebc784ccb478ec4"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="d5e8090 · 2026-10-29 · src/state.ts"
+                title="d5e8090 · 2026-10-29 · src/state.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/d5e809017da466b6a1c4d3c955d89e3b9ac2a45e"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="8a32b93 · 2026-10-29 · src/state.ts"
+                title="8a32b93 · 2026-10-29 · src/state.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/8a32b9399332955ddbd008044c9b0981c76822aa"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="cacb0e7 · 2026-10-30 · src/state.ts"
+                title="cacb0e7 · 2026-10-30 · src/state.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/cacb0e7347c9f1033b356cf4883c55b34c89cc4d"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="ba0fffc · 2026-10-30 · src/state.ts"
+                title="ba0fffc · 2026-10-30 · src/state.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/ba0fffc62a77fe0abe518f419a4c0640df46f6d6"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>.github/workflows/ci.yml</span>
+            <b>5</b>
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="0fe0fde · 2026-10-29 · .github/workflows/ci.yml"
+                title="0fe0fde · 2026-10-29 · .github/workflows/ci.yml"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/0fe0fde50a4238d2fdf8b97fa37cd48da3f51bb8"
+              ></a>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="61880c3 · 2026-10-29 · .github/workflows/ci.yml"
+                title="61880c3 · 2026-10-29 · .github/workflows/ci.yml"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/61880c3f28ecee788a9071647ebc784ccb478ec4"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="86e928b · 2026-10-29 · .github/workflows/ci.yml"
+                title="86e928b · 2026-10-29 · .github/workflows/ci.yml"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/86e928b6c6d280e88fd5b4c6bd8079421a27b6f0"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="476cc71 · 2026-10-30 · .github/workflows/ci.yml"
+                title="476cc71 · 2026-10-30 · .github/workflows/ci.yml"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/476cc7170b01d5674f5ddb0de84d25ede07ba737"
+              ></a>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="ef0ab70 · 2026-11-23 · .github/workflows/ci.yml"
+                title="ef0ab70 · 2026-11-23 · .github/workflows/ci.yml"
+                class="hit new"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/ef0ab704596490bc14aa7902d0a3c3c6cd7f4a85"
+              ></a>
+              <span></span>
+              <span></span>
+            </div>
+            <span>scripts/check_container.mjs</span>
+            <b>4</b>
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="86e928b · 2026-10-29 · scripts/check_container.mjs"
+                title="86e928b · 2026-10-29 · scripts/check_container.mjs"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/86e928b6c6d280e88fd5b4c6bd8079421a27b6f0"
+              ></a>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="9fe6d79 · 2026-10-29 · scripts/check_container.mjs"
+                title="9fe6d79 · 2026-10-29 · scripts/check_container.mjs"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/9fe6d790c859e722032136545624e8fb49a68ea2"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="8a32b93 · 2026-10-29 · scripts/check_container.mjs"
+                title="8a32b93 · 2026-10-29 · scripts/check_container.mjs"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/8a32b9399332955ddbd008044c9b0981c76822aa"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="ba0fffc · 2026-10-30 · scripts/check_container.mjs"
+                title="ba0fffc · 2026-10-30 · scripts/check_container.mjs"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/ba0fffc62a77fe0abe518f419a4c0640df46f6d6"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>web/solo-session.ts</span>
+            <b>2</b>
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="e24aa74 · 2026-11-12 · web/solo-session.ts"
+                title="e24aa74 · 2026-11-12 · web/solo-session.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/e24aa740365884700b2c1f2f47f679127322bd3e"
+              ></a>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="80c69af · 2026-11-12 · web/solo-session.ts"
+                title="80c69af · 2026-11-12 · web/solo-session.ts"
+                class="hit"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/80c69af5b2a7b69cabaacbc135c2fbaa91f3bc91"
+              ></a>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>scripts/install_deploy_host.py</span>
+            <b>3</b>
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="ef0ab70 · 2026-11-23 · scripts/install_deploy_host.py"
+                title="ef0ab70 · 2026-11-23 · scripts/install_deploy_host.py"
+                class="hit new"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/ef0ab704596490bc14aa7902d0a3c3c6cd7f4a85"
+              ></a>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="78ca08c · 2026-11-23 · scripts/install_deploy_host.py"
+                title="78ca08c · 2026-11-23 · scripts/install_deploy_host.py"
+                class="hit new"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/78ca08ca7008d3eccb94074e07673fb51d09b204"
+              ></a>
+              <a
+                target="_blank"
+                rel="noopener"
+                aria-label="d1c6609 · 2026-11-23 · scripts/install_deploy_host.py"
+                title="d1c6609 · 2026-11-23 · scripts/install_deploy_host.py"
+                class="hit new"
+                href="https://github.com/matthew-ngzc/fruit-box/commit/d1c6609a0060cb8bf4e906a92b214edd19981f73"
+              ></a>
+            </div>
+            <span class="blank"></span>
+            <span class="blank"></span>
+            <div class="hlabel">
+              <span>29 Oct</span>
+              <span>Oldest → newest</span>
+              <span>23 Nov</span>
+            </div>
+          </div>
+          <div class="foot">
+            The browser and room changed repeatedly across gameplay, rematches and local solo.
+            <a target="_blank" rel="noopener" href="https://github.com/matthew-ngzc/fruit-box/pull/39">
+              PR #39
+            </a>
+            adds three deployment commits on top of
+            <a target="_blank" rel="noopener" href="https://github.com/matthew-ngzc/fruit-box/pull/38">
+              PR #38</a>. Only findings 04 and 05 concern that diff.
+          </div>
+          <div class="small" style="margin-top: 6px">
+            Selected paths · All commits reachable from d1c6609 · * Includes src/versus-room.ts before its
+            rename. Each filled cell links to a commit.
+          </div>
+        </section>
+        <div class="quick">
+          <b>Visual evidence</b>
+          <a href="#solo-film">▶ Solo deadline</a>
+          <a href="#versus-film">▶ Versus recording</a>
+          <a href="#clear-proof">Clear sequence</a>
+          <a href="#branch-proof">Deployment checks</a>
+        </div>
+        <div class="legend">
+          <span>
+            <i></i>
+            Module
+          </span>
+          <span>
+            <i class="dash"></i>
+            Seam
+          </span>
+          <span>
+            <b>→</b>
+            Leaked responsibility
+          </span>
+          <span>
+            <i class="dark"></i>
+            Deep module
+          </span>
+          <a href="#checks">Evidence &amp; limits ↓</a>
+        </div>
+      </header>
+      <article id="c1">
+        <div class="flexline">
+          <div class="eyebrow">
+            <span class="idx">01</span>
+            Local solo · PRs #36 and #38
+          </div>
+          <div class="badges">
+            <span class="badge strong">Strong</span>
+            <span class="badge">in-process</span>
+          </div>
+        </div>
+        <h2>Finish a solo attempt once</h2>
+        <div class="files">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/solo-session.ts#L53-L67"
+          >
+            web/solo-session.ts:53-67
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/solo-session.ts#L99-L137"
+          >
+            web/solo-session.ts:99-137
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/solo-stats.ts#L5-L11"
+          >
+            web/solo-stats.ts:5-11
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/src/match.ts#L16-L27"
+          >
+            src/match.ts:16-27
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/app.ts#L330-L342"
+          >
+            web/app.ts:330-342
+          </a>
+        </div>
+        <p class="impact">
+          If the deadline passes as a player leaves, the browser can save a completed score without queuing
+          the replay. A page that stays open can still show 0:01.
+        </p>
+        <section class="field" id="solo-proof">
+          <div class="kicker">Recorded in Edge · Controlled clock</div>
+          <h3>The score is saved while the board still looks playable</h3>
+          <p>
+            Each run started with a two-fruit clear. At 119,900 ms of active play the screen rounded the last
+            100 ms up to one second. I advanced the clock to 120,001 ms during navigation, before the next
+            scheduled tick. Edge restored the same page from the back/forward cache. The pagehide and pageshow
+            events both reported
+            <code>persisted = true</code>.
+          </p>
+          <div class="film" id="solo-film">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="../assets/architecture-audit-2026-12-13/solo-after-back.png"
+              aria-label="Solo recording · The clock jumps near the deadline. Watch the return from the lobby, then the switch to Game over when I press Pause."
+              src="../assets/architecture-audit-2026-12-13/solo-deadline.webm"
+            ></video>
+            <p>
+              Solo recording · The clock jumps near the deadline. Watch the return from the lobby, then the
+              switch to Game over when I press Pause.
+            </p>
+          </div>
+          <div class="media">
+            <div class="still">
+              <img
+                width="980"
+                height="492"
+                src="../assets/architecture-audit-2026-12-13/solo-after-back.png"
+                alt="Restored board with 0:01, score 2 and a Pause button"
+              />
+              <p>
+                <strong>After Back.</strong>
+                The saved time was already 120,000 ms. Even after waiting 2.1 seconds the board showed 0:01,
+                with no replay queued or sent.
+              </p>
+            </div>
+            <div class="still">
+              <img
+                width="980"
+                height="492"
+                src="../assets/architecture-audit-2026-12-13/solo-after-pause.png"
+                alt="Game over with score 2, 0:00 and Play again"
+              />
+              <p>
+                <strong>After pressing Pause.</strong>
+                The screen caught up. One replay reached the server, which returned HTTP 200 and score 2. The
+                player gained no extra time.
+              </p>
+            </div>
+          </div>
+          <p>
+            <strong>Why the screen falls behind.</strong>
+            The exit handler advances the Match and saves the stats. Only
+            <code>sync()</code>
+            updates the public phase and queues the replay. Because the Match is already finished, later timer
+            callbacks return early. A command like Pause still calls
+            <code>sync()</code>, even when the match rejects the command.
+          </p>
+          <p>
+            <strong>Why New game matters more.</strong>
+            That path closes the old session, removing the timer and listener. The player can start another
+            attempt, but the old session has no later command to bring it up to date. I repeated the
+            comparison offline so a successful upload could not explain an empty queue.
+          </p>
+          <div class="sheet">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Offline event</th>
+                  <th scope="col">Saved stats</th>
+                  <th scope="col">Queued offline</th>
+                  <th scope="col">POSTs after reconnect and reload</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="">
+                  <td>Timer at 120,001 ms</td>
+                  <td>120,000 ms · score 2</td>
+                  <td>1</td>
+                  <td>1 · HTTP 200</td>
+                </tr>
+                <tr class="flag">
+                  <td>New game at 120,001 ms</td>
+                  <td>120,000 ms · score 2</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+                <tr class="">
+                  <td>New game at 119,950 ms</td>
+                  <td>119,950 ms · no score</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="media">
+            <div class="still">
+              <img
+                width="980"
+                height="492"
+                src="../assets/architecture-audit-2026-12-13/solo-normal-finish.png"
+                alt="Normal finish showing Game over and a best score of 2"
+              />
+              <p>
+                <strong>Normal finish.</strong>
+                The result screen shows a best of 2 and two minutes played.
+              </p>
+            </div>
+            <div class="still">
+              <img
+                width="980"
+                height="492"
+                src="../assets/architecture-audit-2026-12-13/solo-next-attempt.png"
+                alt="Next solo waiting screen with best score 2 and two minutes played"
+              />
+              <p>
+                <strong>After New game, then Play solo.</strong>
+                The new board starts at zero. The previous best and time survived even though its replay was
+                missing.
+              </p>
+            </div>
+          </div>
+          <p class="hint">
+            <strong>Impact.</strong>
+            Local stats survive. The server misses the chance to verify the replay. It currently returns a
+            receipt without storing a score, so this does not show lost leaderboard points. The controlled
+            timing demonstrates the failure condition, not how often it occurs.
+          </p>
+        </section>
+        <div class="pair">
+          <figure class="before">
+            <figcaption>
+              Observed
+              <em>Two ways to cross zero</em>
+            </figcaption>
+            <div class="picture">
+              <div class="split">
+                <div class="node">
+                  100 ms interval
+                  <small>tick → sync</small>
+                </div>
+                <div class="node">
+                  Page hide or exit
+                  <small>tick → checkpoint</small>
+                </div>
+              </div>
+              <div class="split">
+                <div aria-hidden="true" class="ar">↓</div>
+                <div aria-hidden="true" class="ar leak">↓</div>
+              </div>
+              <div class="split">
+                <div class="node">
+                  Publish finish
+                  <small>Save stats and queue replay</small>
+                </div>
+                <div class="warn">
+                  Save stats only
+                  <small>Skip publication and queue</small>
+                </div>
+              </div>
+              <div aria-hidden="true" class="ar leak">↓</div>
+              <div class="warn">
+                Later ticks skip a finished Match
+                <small>The displayed state can stay behind.</small>
+              </div>
+            </div>
+          </figure>
+          <figure class="after">
+            <figcaption>
+              Proposed
+              <em>One finish decision</em>
+            </figcaption>
+            <div class="picture">
+              <div class="split">
+                <div class="node">Tick or command</div>
+                <div class="node">Page hide or exit</div>
+              </div>
+              <svg class="fork" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke="#648475" stroke-width="1.5" transform="translate(0 30) scale(1 -1)">
+                  <path d="M200 0V13M100 30V13H300V30" />
+                </g>
+              </svg>
+              <div class="deepbox">
+                Solo attempt
+                <small>Advance time · detect finish once · save active time</small>
+              </div>
+              <div aria-hidden="true" class="ar seam">↓</div>
+              <div class="split">
+                <div class="good">
+                  Finished
+                  <small>Publish score and queue replay</small>
+                </div>
+                <div class="node">
+                  Left early
+                  <small>Save active time only</small>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+        <div class="note">
+          <div class="side">Evidence</div>
+          <div class="obs">
+            The one-seat room tests use a different solo path. HTTP tests begin after a replay exists. Neither
+            drives a browser exit through the deadline.
+          </div>
+          <div class="side prop">Proposal</div>
+          <div>
+            Let the solo attempt module handle every clock advance and record completion before rendering.
+            Keep network retries independent of scoring.
+          </div>
+          <div class="side">Test seam</div>
+          <div>
+            Drive the same deadline through the interval, a command and both exit paths. One attempt ID should
+            yield one queued replay, even after another exit. Leaving at 119,950 ms should save time only.
+          </div>
+        </div>
+        <ul class="win">
+          <li>One place detects a finished attempt</li>
+          <li>One interface for every exit</li>
+          <li>Retries preserve local totals</li>
+        </ul>
+        <div class="refs">
+          <a target="_blank" rel="noopener" href="https://github.com/matthew-ngzc/fruit-box/issues/29">
+            Issue #29
+          </a>
+          <a target="_blank" rel="noopener" href="https://github.com/matthew-ngzc/fruit-box/issues/31">
+            Issue #31
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/solo-play.md#L9-L31"
+          >
+            Solo contract
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/game/solo-results.test.ts#L18-L34"
+          >
+            HTTP receipt tests
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/game/rooms.test.ts#L192-L222"
+          >
+            Legacy room tests
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/solo-session.ts#L18-L42"
+          >
+            Outbox retries
+          </a>
+        </div>
+      </article>
+      <article id="c2">
+        <div class="flexline">
+          <div class="eyebrow">
+            <span class="idx">02</span>
+            Shared-board competition · Browser
+          </div>
+          <div class="badges">
+            <span class="badge strong">Strong</span>
+            <span class="badge">ports & adapters</span>
+          </div>
+        </div>
+        <h2>Keep the room the player chose</h2>
+        <div class="files">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/app.ts#L180-L202"
+          >
+            web/app.ts:180-202
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/app.ts#L209-L225"
+          >
+            web/app.ts:209-225
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/app.ts#L348-L353"
+          >
+            web/app.ts:348-353
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/src/game-room.ts#L72-L86"
+          >
+            src/game-room.ts:72-86
+          </a>
+        </div>
+        <p class="impact">
+          A slow automatic rejoin can take a player out of a room they just created and replace its saved
+          rejoin token.
+        </p>
+        <section class="field" id="room-proof">
+          <div class="kicker">Recorded in Edge · Delayed reconnect</div>
+          <h3>An older request takes over a newer room</h3>
+          <p>
+            I reloaded an active match as One and held the automatic reconnect request. While the lobby was
+            available, I cleared the room code, chose Three as my nickname and created another room. I then
+            released the old request without clicking Join again.
+          </p>
+          <div class="film" id="versus-film">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="../assets/architecture-audit-2026-12-13/clear-2-submitted.png"
+              aria-label="Versus recording · First half shows the clear replies in finding 03. From 0:06, watch Three create a room and switch back to One without another click."
+              src="../assets/architecture-audit-2026-12-13/versus-delayed-replies.webm"
+            ></video>
+            <p>
+              Versus recording · First half shows the clear replies in finding 03. From 0:06, watch Three
+              create a room and switch back to One without another click.
+            </p>
+          </div>
+          <div class="media">
+            <div class="still">
+              <img
+                width="980"
+                height="492"
+                src="../assets/architecture-audit-2026-12-13/room-new.png"
+                alt="A new room waiting for a player, showing Three with zero points"
+              />
+              <p>
+                <strong>New room.</strong>
+                Three is alone with score 0 and a Ready button. The room code and saved rejoin token both
+                point to this room.
+              </p>
+            </div>
+            <div class="still">
+              <img
+                width="980"
+                height="492"
+                src="../assets/architecture-audit-2026-12-13/room-after-reconnect.png"
+                alt="Original room with One and Two, score 4 and the game in progress"
+              />
+              <p>
+                <strong>Delayed rejoin.</strong>
+                One and Two are back with the original score of 4. The room code, address bar and saved rejoin
+                destination all changed back.
+              </p>
+            </div>
+          </div>
+          <p>
+            <strong>Why it happens.</strong>
+            The initial URL check prevents a conflicting invite from starting recovery. Once recovery is
+            running, both promises can call
+            <code>attach()</code>. It releases an unwanted room if solo is active, but does not check whether another versus join
+            superseded the request.
+          </p>
+          <p class="hint">
+            <strong>Impact.</strong>
+            The player can lose the new room from view and reload into the previous match. Both identities
+            belonged to this same test browser. I saw no evidence that another player’s identity was exposed.
+          </p>
+        </section>
+        <div class="pair">
+          <figure class="before">
+            <figcaption>
+              Observed
+              <em>Last response wins</em>
+            </figcaption>
+            <div class="picture">
+              <div class="trace">
+                <div class="step">
+                  <span class="no">01</span>
+                  <div class="node">Reload starts rejoin to room A</div>
+                </div>
+                <div class="step">
+                  <span class="no">02</span>
+                  <div class="node">Player creates room B</div>
+                </div>
+                <div class="step">
+                  <span class="no">03</span>
+                  <div class="node">B opens and saves its token</div>
+                </div>
+                <div class="step">
+                  <span class="no">04</span>
+                  <div class="node">Delayed A calls attach again</div>
+                </div>
+                <div class="step">
+                  <span class="no">05</span>
+                  <div class="warn">Screen switches back to A</div>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <figure class="after">
+            <figcaption>
+              Proposed
+              <em>Latest choice wins</em>
+            </figcaption>
+            <div class="picture">
+              <div class="trace">
+                <div class="step">
+                  <span class="no">01</span>
+                  <div class="node">Reload starts rejoin to room A</div>
+                </div>
+                <div class="step">
+                  <span class="no">02</span>
+                  <div class="node">Player creates room B</div>
+                </div>
+                <div class="step">
+                  <span class="no">03</span>
+                  <div class="deepbox">Room module makes B current</div>
+                </div>
+                <div class="step">
+                  <span class="no">04</span>
+                  <div class="node">Late A is released without attaching</div>
+                </div>
+                <div class="step">
+                  <span class="no">05</span>
+                  <div class="good">B keeps the screen and token</div>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+        <div class="note">
+          <div class="side">Evidence</div>
+          <div class="obs">
+            Existing room tests confirm that a returning player keeps their identity and score. They do not
+            start a competing browser join.
+          </div>
+          <div class="side prop">Proposal</div>
+          <div>
+            Give one browser module ownership of the current room, its listeners and its stored token. Retire
+            superseded joins and ignore late failures or disconnects. A failed replacement should leave an
+            explicit recovery choice.
+          </div>
+          <div class="side">Test seam</div>
+          <div>
+            Delay recovery, complete a new join, then deliver the old success, failure or drop. Check the room
+            code, controls and reload destination. Keep the until-finish rejoin test.
+          </div>
+        </div>
+        <ul class="win">
+          <li>One place tracks room identity</li>
+          <li>One owner for token writes</li>
+          <li>Exercise both arrival orders</li>
+        </ul>
+        <div class="refs">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/adr/0004-confirm-clears-and-rejoin.md"
+          >
+            ADR 0004
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/commit/b0b83415418266475e3fdec59185cc01ba0cc0c3"
+          >
+            Earlier navigation fix
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/app.ts#L109-L117"
+          >
+            Token on phase change
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/game/rooms.test.ts#L162-L190"
+          >
+            Score recovery test
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/game/rooms.test.ts#L261-L270"
+          >
+            Finished room test
+          </a>
+        </div>
+      </article>
+      <article id="c3">
+        <div class="flexline">
+          <div class="eyebrow">
+            <span class="idx">03</span>
+            Shared-board competition · Browser
+          </div>
+          <div class="badges">
+            <span class="badge strong">Strong</span>
+            <span class="badge">in-process</span>
+          </div>
+        </div>
+        <h2>Match each clear to its reply</h2>
+        <div class="files">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/app.ts#L28-L46"
+          >
+            web/app.ts:28-46
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/app.ts#L64-L76"
+          >
+            web/app.ts:64-76
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/app.ts#L185-L191"
+          >
+            web/app.ts:185-191
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/web/app.ts#L235-L256"
+          >
+            web/app.ts:235-256
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/src/game-room.ts#L30-L44"
+          >
+            src/game-room.ts:30-44
+          </a>
+        </div>
+        <p class="impact">
+          After Escape or a resize, a reply to an earlier clear can erase the pending highlight for a newer
+          selection. The room already sends the command ID.
+        </p>
+        <section class="field" id="clear-proof">
+          <div class="kicker">Recorded in Edge · Delayed replies</div>
+          <h3>The second box disappears before its result arrives</h3>
+          <p>
+            I held the first browser’s incoming WebSocket frames in order. After submitting 5 + 5, I pressed
+            Escape and submitted 8 + 2. Escape cleared the drawing and the pending flag, but the first reply
+            had yet to reach this browser. I delivered only the frames collected before the second submission.
+            <a href="#versus-film">Watch the first five seconds of the versus recording.</a>
+          </p>
+          <div class="media">
+            <div class="still">
+              <img
+                width="980"
+                height="492"
+                src="../assets/architecture-audit-2026-12-13/clear-1-submitted.png"
+                alt="Two fives highlighted on the third row while checking"
+              />
+              <p>
+                <strong>1 · First submission.</strong>
+                The two fives in row 3 are pending. I press Escape while the reply is held.
+              </p>
+            </div>
+            <div class="still">
+              <img
+                width="980"
+                height="492"
+                src="../assets/architecture-audit-2026-12-13/clear-2-submitted.png"
+                alt="Highlighted 8 and 2 on the seventh row, marked Checking"
+              />
+              <p>
+                <strong>2 · Second submission.</strong>
+                The 8 and 2 in row 7 now have a dashed outline and a Checking badge.
+              </p>
+            </div>
+            <div class="still">
+              <img
+                width="980"
+                height="492"
+                src="../assets/architecture-audit-2026-12-13/clear-1-confirmed.png"
+                alt="The fives are gone but the 8 and 2 have lost their outline, with a score of two"
+              />
+              <p>
+                <strong>3 · Only the first reply arrives.</strong>
+                The fives disappear and the score reaches 2. The 8 and 2 remain, but their highlight vanishes
+                and the prompt invites a new drag.
+              </p>
+            </div>
+            <div class="still">
+              <img
+                width="980"
+                height="492"
+                src="../assets/architecture-audit-2026-12-13/clear-2-confirmed.png"
+                alt="Both pairs removed, score 4"
+              />
+              <p>
+                <strong>4 · Second reply arrives.</strong>
+                The 8 and 2 disappear. Both browsers now show 4 points for One.
+              </p>
+            </div>
+          </div>
+          <p>
+            <strong>Why it happens.</strong>
+            The server echoes each command ID. The browser uses one pending flag and calls
+            <code>cancelSelection()</code>
+            for every result. When the first reply arrived, the count of pending fruit fell from two to zero
+            while the second reply was still held.
+          </p>
+          <p class="hint">
+            <strong>Impact.</strong>
+            A player could try the same selection again because it appears idle. The server still awards each
+            clear once. The problem is the feedback shown during the wait.
+          </p>
+        </section>
+        <div class="pair">
+          <figure class="before">
+            <figcaption>
+              Observed
+              <em>One shared flag</em>
+            </figcaption>
+            <div class="picture">
+              <div class="node">
+                Submit clear 1
+                <small>pending = true</small>
+              </div>
+              <div aria-hidden="true" class="ar leak">↓</div>
+              <div class="node">
+                Escape, then submit clear 2
+                <small>The same flag is reused.</small>
+              </div>
+              <div aria-hidden="true" class="ar leak">↓</div>
+              <div class="warn">
+                Reply 1 cancels selection 2
+                <small>The result handler ignores the ID.</small>
+              </div>
+            </div>
+          </figure>
+          <figure class="after">
+            <figcaption>
+              Proposed
+              <em>Track the submitted selection</em>
+            </figcaption>
+            <div class="picture">
+              <div class="split">
+                <div class="node">
+                  Pointer gesture
+                  <small>Cancel on Escape</small>
+                </div>
+                <div class="node">
+                  Room reply
+                  <small>Carries command ID</small>
+                </div>
+              </div>
+              <svg class="fork" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke="#648475" stroke-width="1.5" transform="translate(0 30) scale(1 -1)">
+                  <path d="M200 0V13M100 30V13H300V30" />
+                </g>
+              </svg>
+              <div class="deepbox">
+                Selection module
+                <small>Separate the drag from the submitted clear.</small>
+              </div>
+              <div aria-hidden="true" class="ar seam">↓</div>
+              <div class="good">
+                Reply 1 leaves clear 2 pending
+                <small>Only its own reply resolves it during play.</small>
+              </div>
+            </div>
+          </figure>
+        </div>
+        <div class="note">
+          <div class="side">Evidence</div>
+          <div class="obs">
+            The center-inclusion tests cover the shape of a selection. The room tests cover scoring. Neither
+            observes which pending highlight a reply clears.
+          </div>
+          <div class="side prop">Proposal</div>
+          <div>
+            Keep cancellation of a drag separate from resolution of a submitted selection. Match replies by
+            command ID and reset on pause, room loss or a new round. The server still decides which fruit
+            clear.
+          </div>
+          <div class="side">Test seam</div>
+          <div>
+            Hold both replies, release the older one, then reject or accept the newer one. Check the box,
+            highlight and message at each step. Keep the server competition tests.
+          </div>
+        </div>
+        <ul class="win">
+          <li>One place manages pending highlights</li>
+          <li>Reuse existing command IDs</li>
+          <li>Test replies without pointer geometry</li>
+        </ul>
+        <div class="refs">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/adr/0001-order-contested-clears-at-the-room-server.md"
+          >
+            ADR 0001
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/adr/0004-confirm-clears-and-rejoin.md"
+          >
+            ADR 0004
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/mobile-interaction.md#L7-L13"
+          >
+            Gesture rules
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/game/rules.test.ts#L19-L31"
+          >
+            Strict centers
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/game/rooms.test.ts#L162-L190"
+          >
+            Contested clear test
+          </a>
+        </div>
+      </article>
+      <article id="c4">
+        <div class="flexline">
+          <div class="eyebrow">
+            <span class="idx">04</span>
+            Delivery · PR #39
+          </div>
+          <div class="badges">
+            <span class="badge strong">Strong</span>
+            <span class="badge">mock</span>
+          </div>
+        </div>
+        <h2>Select the same dev branch in both paths</h2>
+        <div class="files">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/scripts/install_deploy_host.py#L37-L44"
+          >
+            scripts/install_deploy_host.py:37-44
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/scripts/install_deploy_host.py#L67-L77"
+          >
+            scripts/install_deploy_host.py:67-77
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/scripts/select_dev_branch.py#L38-L67"
+          >
+            scripts/select_dev_branch.py:38-67
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/.github/workflows/deploy.yml#L69-L89"
+          >
+            .github/workflows/deploy.yml:69-89
+          </a>
+        </div>
+        <p class="impact">
+          The installer checks both the name and type of a GitHub rule. The branch selector checks only the
+          name, so a same-named tag can leave dev without the selected branch rule.
+        </p>
+        <section class="field" id="branch-proof">
+          <div class="kicker">Local simulation · GitHub commands intercepted</div>
+          <h3>A matching name can leave the wrong rule in place</h3>
+          <p>
+            I ran the selector twice against a simulated policy store. Each case began with a branch rule
+            named old and the same valid open PR for feature/test. Only the extra rule varied. The table shows
+            what the selector left behind after removing old.
+          </p>
+          <div class="sheet">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Initial extra rule</th>
+                  <th scope="col">First run</th>
+                  <th scope="col">Second run</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="">
+                  <td>None</td>
+                  <td>Creates branch feature/test</td>
+                  <td>Keeps branch</td>
+                </tr>
+                <tr class="">
+                  <td>Branch feature/test</td>
+                  <td>Keeps branch feature/test</td>
+                  <td>Keeps branch</td>
+                </tr>
+                <tr class="flag">
+                  <td>Tag feature/test</td>
+                  <td>Keeps tag only</td>
+                  <td>Still tag only</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The selector updated the variable and requested a workflow run in all three cases. A tag with the
+            requested name satisfies the name lookup again on retry. The installer already checks the type.
+            The selector tests cover a new name and bootstrap, leaving this case untested.
+          </p>
+          <p class="hint">
+            <strong>Impact.</strong>
+            The selected branch can lack its required rule even after a successful-looking selection. This
+            requires a pre-existing tag rule with the same name. The simulation does not establish that this
+            state exists in the repository.
+          </p>
+        </section>
+        <div class="pair">
+          <figure class="before">
+            <figcaption>
+              Observed
+              <em>Two tests for one rule</em>
+            </figcaption>
+            <div class="picture">
+              <div class="split">
+                <div class="node">
+                  Host installer
+                  <small>Name and branch type</small>
+                </div>
+                <div class="node">
+                  Dev selector
+                  <small>Name only</small>
+                </div>
+              </div>
+              <div class="split">
+                <div aria-hidden="true" class="ar">↓</div>
+                <div aria-hidden="true" class="ar leak">↓</div>
+              </div>
+              <div class="split">
+                <div class="node">
+                  Requires a branch
+                  <small>Creates it if absent</small>
+                </div>
+                <div class="warn">
+                  Accepts a tag
+                  <small>Can remove the old branch</small>
+                </div>
+              </div>
+              <div aria-hidden="true" class="ar leak">↓</div>
+              <div class="warn">Dispatch can disagree with dev policy</div>
+            </div>
+          </figure>
+          <figure class="after">
+            <figcaption>
+              Proposed
+              <em>One rule for both callers</em>
+            </figcaption>
+            <div class="picture">
+              <div class="split">
+                <div class="node">
+                  Bootstrap
+                  <small>Install without dispatch</small>
+                </div>
+                <div class="node">
+                  Switch branch
+                  <small>Check open PR</small>
+                </div>
+              </div>
+              <svg class="fork" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke="#648475" stroke-width="1.5" transform="translate(0 30) scale(1 -1)">
+                  <path d="M200 0V13M100 30V13H300V30" />
+                </g>
+              </svg>
+              <div class="deepbox">
+                Dev branch selection
+                <small>Reconcile the exact branch rule and verify it.</small>
+              </div>
+              <div aria-hidden="true" class="ar seam">↓</div>
+              <div class="good">
+                Record the verified branch
+                <small>Dispatch only on a normal switch.</small>
+              </div>
+            </div>
+          </figure>
+        </div>
+        <div class="note">
+          <div class="side">Evidence</div>
+          <div class="obs">
+            The installer compares type and name at lines 71–77. The selector picks the first matching name at
+            line 52.
+          </div>
+          <div class="side prop">Proposal</div>
+          <div>
+            Share one implementation for reconciling dev policy and recording the selection. Preserve
+            bootstrap before manual dispatch is available, the separate production rule and the workflow’s
+            revision check.
+          </div>
+          <div class="side">Test seam</div>
+          <div>
+            Use a stateful GitHub test adapter. Check the final rule type and name after a same-name tag,
+            rerun and interrupted write. Only dispatch once the rule and variable agree.
+          </div>
+        </div>
+        <ul class="win">
+          <li>One place verifies branch policy</li>
+          <li>Both setup paths share checks</li>
+          <li>Test final policy state</li>
+        </ul>
+        <div class="refs">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/adr/0006-dev-and-prod-deployments.md"
+          >
+            ADR 0006
+          </a>
+          <a target="_blank" rel="noopener" href="https://github.com/matthew-ngzc/fruit-box/issues/7">
+            Issue #7
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/test_select_dev_branch.py#L18-L36"
+          >
+            Current command assertions
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/test_install_deploy_host.py#L12-L24"
+          >
+            Host rejection test
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/ci-cd.md#L75-L89"
+          >
+            Bootstrap and selection
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/.github/workflows/deploy.yml#L113-L122"
+          >
+            Revision check
+          </a>
+        </div>
+      </article>
+      <article id="c5">
+        <div class="flexline">
+          <div class="eyebrow">
+            <span class="idx">05</span>
+            Delivery · PR #39 and earlier CI
+          </div>
+          <div class="badges">
+            <span class="badge explore">Worth exploring</span>
+            <span class="badge">ports & adapters</span>
+          </div>
+        </div>
+        <h2>Keep smoke checks valid across releases</h2>
+        <div class="files">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/scripts/check_container.mjs#L4-L9"
+          >
+            scripts/check_container.mjs:4-9
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/scripts/check_container.mjs#L23-L58"
+          >
+            scripts/check_container.mjs:23-58
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/scripts/install_deploy_host.py#L53-L59"
+          >
+            scripts/install_deploy_host.py:53-59
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/scripts/deploy_host.py#L97-L107"
+          >
+            scripts/deploy_host.py:97-107
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/scripts/deploy_host.py#L136-L163"
+          >
+            scripts/deploy_host.py:136-163
+          </a>
+        </div>
+        <p class="impact">
+          A healthy release can fail the host check after a wording change. The host keeps a copy of the
+          checker and runs it against both the candidate and the rollback image.
+        </p>
+        <section class="field" id="smoke-proof">
+          <div class="kicker">Historical comparison · Local builds</div>
+          <h3>A copy edit can change a release verdict</h3>
+          <p>
+            I rebuilt the browser entry point from
+            <a
+              target="_blank"
+              rel="noopener"
+              href="https://github.com/matthew-ngzc/fruit-box/commit/1719e01b7a4b331f1179dfe8d0abeb72e1f49918"
+            >
+              1719e01
+            </a>
+            in memory and compared it with the build at d1c6609. I applied each revision’s exact
+            <code>/app.js</code>
+            text check to both bundles. The table isolates this one assertion.
+          </p>
+          <div class="sheet">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Marker required by checker</th>
+                  <th scope="col">Earlier bundle</th>
+                  <th scope="col">Current bundle</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="">
+                  <td>Waiting for server confirmation</td>
+                  <td>Pass</td>
+                  <td><b>Fail</b></td>
+                </tr>
+                <tr class="">
+                  <td>Game over</td>
+                  <td><b>Fail</b></td>
+                  <td>Pass</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            CI checks out the checker with its bundle. The installer copies the checker separately to the
+            host. On the host, a missing phrase fails the asset check before the two-player test runs. The
+            same installed copy also checks a restored release.
+          </p>
+          <p class="hint">
+            <strong>Impact.</strong>
+            A difference in wording alone could trigger unnecessary replacement and interrupt matches. These
+            historical builds illustrate the dependency. Neither test was a managed deployment.
+          </p>
+        </section>
+        <div class="pair">
+          <figure class="before">
+            <figcaption>
+              Observed
+              <em>Different copies, different ages</em>
+            </figcaption>
+            <div class="picture">
+              <div class="bars">
+                <div class="bar">
+                  <strong>CI at the candidate revision</strong>
+                  Checks the bundle for current game text.
+                </div>
+                <div class="bar hot">
+                  <strong>Installed host copy</strong>
+                  Still expects wording from installation.
+                </div>
+                <div class="bar hot">
+                  <strong>Replacement and recovery</strong>
+                  The same text check gates both images.
+                </div>
+              </div>
+            </div>
+          </figure>
+          <figure class="after">
+            <figcaption>
+              Proposed
+              <em>Stable checks on the host</em>
+            </figcaption>
+            <div class="picture">
+              <div class="bars">
+                <div class="bar">
+                  <strong>CI at the candidate revision</strong>
+                  Exercise browser copy and local solo here.
+                </div>
+              </div>
+              <div aria-hidden="true" class="ar seam">↓</div>
+              <div class="deepbox">
+                Release verification
+                <small>Check usable assets and a real two-player room.</small>
+              </div>
+              <div aria-hidden="true" class="ar">↓</div>
+              <div class="good">
+                Candidate and previous image
+                <small>Use the same stable behavior checks.</small>
+              </div>
+            </div>
+          </figure>
+        </div>
+        <div class="note">
+          <div class="side">Evidence</div>
+          <div class="obs">
+            The wording and its check changed together in
+            <a
+              target="_blank"
+              rel="noopener"
+              href="https://github.com/matthew-ngzc/fruit-box/commit/ba0fffc62a77fe0abe518f419a4c0640df46f6d6"
+            >
+              ba0fffc</a>. The smoke script at d1c6609 passed against the local Node server, including the older one-seat
+            solo room.
+          </div>
+          <div class="side prop">Proposal</div>
+          <div>
+            Keep the fixed host checker independent of display text. Check asset type and usable content, then
+            exercise real clients. Move copy assertions and local solo behavior to revision-specific browser
+            checks in CI.
+          </div>
+          <div class="side">Test seam</div>
+          <div>
+            Run one installed checker against two supported builds with different copy. Require both to pass
+            and reject a missing bundle or failed reconnect. The current rollback test simulates a failed
+            command.
+          </div>
+        </div>
+        <ul class="win">
+          <li>Copy edits stay in browser tests</li>
+          <li>One check across supported releases</li>
+          <li>Keep real WebSocket coverage</li>
+        </ul>
+        <div class="refs">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/adr/0002-deploy-main-after-successful-ci.md"
+          >
+            ADR 0002
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/adr/0006-dev-and-prod-deployments.md"
+          >
+            ADR 0006
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/.github/workflows/ci.yml#L64-L77"
+          >
+            CI lifecycle
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/ci-cd.md#L59"
+          >
+            Host installation
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/test_deploy_host.py#L62-L79"
+          >
+            Rollback test
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/solo-play.md#L25-L31"
+          >
+            Legacy solo support
+          </a>
+        </div>
+      </article>
+      <article id="c6">
+        <div class="flexline">
+          <div class="eyebrow">
+            <span class="idx">06</span>
+            Rules · Match and replay
+          </div>
+          <div class="badges">
+            <span class="badge explore">Worth exploring</span>
+            <span class="badge">in-process</span>
+          </div>
+        </div>
+        <h2>Give clear scoring one owner</h2>
+        <div class="files">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/src/match.ts#L60-L75"
+          >
+            src/match.ts:60-75
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/src/solo-result.ts#L10-L16"
+          >
+            src/solo-result.ts:10-16
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/src/solo-result.ts#L26-L40"
+          >
+            src/solo-result.ts:26-40
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/src/rules.ts#L1-L12"
+          >
+            src/rules.ts:1-12
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/vendor/fruit-box-game/engine.js#L224-L240"
+          >
+            vendor/fruit-box-game/engine.js:224-240
+          </a>
+        </div>
+        <p class="impact">
+          Live play and replay independently decide which fruit total ten and how many points to award. Future
+          rule changes have to preserve both implementations.
+        </p>
+        <section class="field" id="rules-proof">
+          <div class="kicker">Differential test · Four certified boards</div>
+          <h3>Two implementations agreed on every tested clear</h3>
+          <p>
+            The live Match scans cell IDs, writes zeros into a numeric board and increments the score. Replay
+            calls the pinned engine, which marks Fruit records inactive and returns a count. I replayed each
+            certificate through both implementations, sorting intended IDs into board order and comparing
+            remaining values and cumulative scores after every move.
+          </p>
+          <div class="sheet">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Seed</th>
+                  <th scope="col">Moves compared</th>
+                  <th scope="col">Board or score mismatches</th>
+                  <th scope="col">Final score in both</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="">
+                  <td>1</td>
+                  <td>74</td>
+                  <td>0</td>
+                  <td>170</td>
+                </tr>
+                <tr class="">
+                  <td>23</td>
+                  <td>74</td>
+                  <td>0</td>
+                  <td>170</td>
+                </tr>
+                <tr class="">
+                  <td>42</td>
+                  <td>74</td>
+                  <td>0</td>
+                  <td>170</td>
+                </tr>
+                <tr class="">
+                  <td>4294967295</td>
+                  <td>74</td>
+                  <td>0</td>
+                  <td>170</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">
+            <strong>Impact.</strong>
+            No scoring defect appeared. The risk is changing one implementation later and rejecting a valid
+            attempt in the other. Preserve the live checks for intended fruit, arrival order and deadlines.
+            The certificate comparison covers legal sequences only.
+          </p>
+        </section>
+        <div class="pair">
+          <figure class="before">
+            <figcaption>
+              Observed
+              <em>Parallel decisions</em>
+            </figcaption>
+            <div class="picture">
+              <div>
+                <div class="split">
+                  <div class="node">
+                    Live Match
+                    <small>Numbered cells</small>
+                  </div>
+                  <div class="node">
+                    Solo replay
+                    <small>Active fruit</small>
+                  </div>
+                </div>
+                <div class="split">
+                  <div aria-hidden="true" class="ar leak">↓</div>
+                  <div aria-hidden="true" class="ar leak">↓</div>
+                </div>
+                <div class="split">
+                  <div class="warn">Sum and score</div>
+                  <div class="warn">Sum and score</div>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <figure class="after">
+            <figcaption>
+              Proposed
+              <em>Shared pure decision</em>
+            </figcaption>
+            <div class="picture">
+              <div>
+                <div class="split">
+                  <div class="node">Match checks intent</div>
+                  <div class="node">Replay checks input</div>
+                </div>
+                <svg class="fork" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
+                  <g fill="none" stroke="#648475" stroke-width="1.5" transform="translate(0 30) scale(1 -1)">
+                    <path d="M200 0V13M100 30V13H300V30" />
+                  </g>
+                </svg>
+                <div class="deepbox">Pure clear rules</div>
+                <div aria-hidden="true" class="ar seam">↓</div>
+                <div class="good">Cleared IDs and fruit count</div>
+              </div>
+            </div>
+          </figure>
+        </div>
+        <div class="note">
+          <div class="side">Evidence</div>
+          <div class="obs">
+            The Match tests exercise live deadlines and contested clears. Replay tests independently cover
+            repeated fruit and a complete certificate.
+          </div>
+          <div class="side prop">Proposal</div>
+          <div>
+            Concentrate integer rectangle evaluation in the pure rules module. Keep clock, ordered fruit IDs,
+            duplicate handling and first valid arrival with Match. Keep pixel geometry in the browser and
+            board generation out of live moves.
+          </div>
+          <div class="side">Test seam</div>
+          <div>
+            Compare each board and score across play and replay, including holes, a repeated clear and a
+            non-ten selection. Retain separate deadline and contested-clear tests. Avoid a full board
+            conversion on each move.
+          </div>
+        </div>
+        <ul class="win">
+          <li>One place defines scoring</li>
+          <li>Play and replay share evaluation</li>
+          <li>Preserve server authority</li>
+        </ul>
+        <div class="refs">
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/adr/0001-order-contested-clears-at-the-room-server.md"
+          >
+            ADR 0001
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/adr/0003-typescript-colyseus.md"
+          >
+            ADR 0003
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/game/match.test.ts#L3-L47"
+          >
+            Live competition tests
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/game/rules.test.ts#L4-L17"
+          >
+            Certified board tests
+          </a>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/tests/game/solo-results.test.ts#L18-L34"
+          >
+            Replay tests
+          </a>
+        </div>
+      </article>
+      <section id="checks" class="verification">
+        <h2>Evidence and limits</h2>
+        <div class="note">
+          <div class="side">Scope</div>
+          <div>
+            <a
+              target="_blank"
+              rel="noopener"
+              href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/CONTEXT.md"
+            >
+              Domain glossary
+            </a>
+            ·
+            <a
+              target="_blank"
+              rel="noopener"
+              href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/design-session.md"
+            >
+              Confirmed rules
+            </a>
+            ·
+            <a
+              target="_blank"
+              rel="noopener"
+              href="https://github.com/matthew-ngzc/fruit-box/blob/d1c6609a0060cb8bf4e906a92b214edd19981f73/docs/adr/README.md"
+            >
+              ADRs 0001 to 0006
+            </a>
+            ·
+            <a
+              target="_blank"
+              rel="noopener"
+              href="https://github.com/matthew-ngzc/fruit-box/compare/80c69af5b2a7b69cabaacbc135c2fbaa91f3bc91...d1c6609a0060cb8bf4e906a92b214edd19981f73"
+            >
+              Three-commit PR diff</a>. All proposals preserve the accepted decisions.
+          </div>
+          <div class="side">Local checks</div>
+          <div>
+            Windows, Node 22.24.0 and Python 3.13.17. Typecheck, build, 45 game tests and the compiled
+            two-client demo passed. Python passed 11 tests and skipped 7 requiring Linux file locks.
+          </div>
+          <div class="side">Probes</div>
+          <div>
+            Headless Edge used the built app and a local Node server. The silent recordings show the 980 × 492
+            browser viewport. I used disposable rooms, controlled the clock,
+            navigated away and back using the browser cache, and delayed selected network responses. No
+            physical phone was tested. Screenshots show the interface. Counts come from separately observed
+            storage and requests.
+          </div>
+          <div class="side">Delivery</div>
+          <div>
+            GitHub writes were simulated. The smoke script ran against Node directly. No Docker lifecycle,
+            ARM64 host, live deployment or rollback was exercised.
+          </div>
+        </div>
+      </section>
+      <footer id="top">
+        <div class="kicker">Top recommendation · 01</div>
+        <h2>Finish a solo attempt once</h2>
+        <p>
+          Start with the New game deadline case. A completed score survives locally, but no replay exists to
+          retry. One finish decision would also keep the restored board in sync.
+        </p>
+        <a href="#c1">Review the deadline evidence ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>
